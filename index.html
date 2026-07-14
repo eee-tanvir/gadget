@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গ্যাজেট জোন | প্রিমিয়াম ইলেক্ট্রনিক্স শপ</title>
+    <style>
+        /* CSS রিসেট এবং গ্লোবাল স্টাইল */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* নেভিগেশন বার */
+        header {
+            background-color: #1e293b;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* হিরো সেকশন (ব্যানার) */
+        .hero {
+            padding: 5rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0ea5e9;
+        }
+
+        /* প্রোডাক্ট সেকশন */
+        .products-container {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* প্রোডাক্ট কার্ড */
+        .product-card {
+            background-color: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: #334155; /* ছবি লোড না হওয়া পর্যন্ত ব্যাকগ্রাউন্ড কালার */
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #f1f5f9;
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            color: #38bdf8;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .buy-btn {
+            background-color: transparent;
+            border: 2px solid #38bdf8;
+            color: #38bdf8;
+            padding: 0.5rem;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+
+        /* ফুটার */
+        footer {
+            background-color: #020617;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* রেসপন্সিভ ডিজাইন (মোবাইলের জন্য) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- নেভিগেশন বার -->
+    <header>
+        <div class="logo">গ্যাজেট জোন</div>
+        <nav>
+            <a href="#">হোম</a>
+            <a href="#">প্রোডাক্টস</a>
+            <a href="#">আমাদের সম্পর্কে</a>
+            <a href="#">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <!-- হিরো ব্যানার সেকশন -->
+    <section class="hero">
+        <h1>সেরা মূল্যে প্রিমিয়াম গ্যাজেট</h1>
+        <p>আপনার দৈনন্দিন জীবনকে আরও সহজ এবং স্মার্ট করতে আমরা নিয়ে এসেছি বিশ্বমানের সব ইলেক্ট্রনিক্স গ্যাজেটস। আজই আপনার পছন্দের পণ্যটি বেছে নিন।</p>
+        <a href="#products" class="btn">এখনই কিনুন</a>
+    </section>
+
+    <!-- প্রোডাক্ট গ্রিড সেকশন -->
+    <section class="products-container" id="products">
+        <h2 class="section-title">আমাদের ট্রেন্ডিং গ্যাজেটসমূহ</h2>
+        
+        <div class="product-grid">
+            <!-- প্রোডাক্ট ১ -->
+            <div class="product-card">
+                <img src="/media/a.jpg" alt="স্মার্ট ওয়াচ" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">প্রো আল্ট্রা স্মার্ট ওয়াচ</h3>
+                    <p class="product-price">৳ ৩,৫০০</p>
+                    <button class="buy-btn">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+
+            <!-- প্রোডাক্ট ২ -->
+            <div class="product-card">
+                <img src="/media/b.webp" alt="ওয়ারলেস এয়ারবাডস" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">নয়েজ ক্যানসেলিং এয়ারবাডস</h3>
+                    <p class="product-price">৳ ২,২০০</p>
+                    <button class="buy-btn">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+
+            <!-- ... প্রোডাক্ট ৩ -->
+            <div class="product-card">
+                <img src="/media/p850-powerbank.jpg" alt="পাওয়ার ব্যাংক" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">২০,০০০ mAh ফাস্ট চার্জিং পাওয়ার ব্যাংক</h3>
+                    <p class="product-price">৳ ১,৮০০</p>
+                    <button class="buy-btn">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+
+            <!-- প্রোডাক্ট ৪ -->
+            <div class="product-card">
+                <img src="/media/images.jpg" alt="ব্লুটুথ স্পিকার" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">ওয়াটারপ্রুফ ব্লুটুথ স্পিকার</h3>
+                    <p class="product-price">৳ ৪,০০০</p>
+                    <button class="buy-btn">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুটার সেকশন -->
+    <footer>
+        <p>&copy; ২০২৬ গ্যাজেট জোন। সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+</body>
+</html>
